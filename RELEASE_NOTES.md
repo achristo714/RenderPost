@@ -1,38 +1,13 @@
-## Render Post v1.13.2
+## Render Post v1.14.0
 
-A batch of fixes. Most of them stop paid work from being charged twice or lost.
+**New: Nano Banana 3**, Google's newest image model (released December 8), is now in the Model
+list, running through your fal key like the other fal models.
 
-**Fix: double and triple charges.** If the connection dropped while RenderPost was waiting for
-a result, it used to submit the whole job again, and you paid again. That affected fal and also
-Higgsfield and Nim.video. A long Nim video that hit the waiting limit could be submitted three
-times. Now a retry keeps waiting on the job that's already running instead.
+- Output keeps your source image's aspect ratio automatically.
+- 1K, 2K and 4K are available. Google also offers 8K, which isn't in RenderPost yet.
+- Cost is token-based. Roughly $0.04 per image at 1K, $0.06 at 2K and $0.13 at 4K for a short
+  prompt. fal hasn't published a price table for it yet, so treat these as estimates.
+- It's newly released, so a refusal or an odd result is worth a retry or a reworded prompt.
 
-**Fix: Cancel on Higgsfield and Nim.video** now cancels cleanly. It used to retry for about 12
-seconds and then show a failure with an empty "Higgsfield: " error.
-
-**Fix: downloads from Higgsfield and Nim.video** now retry a dropped connection, the same as fal
-does since v1.13.1. If one of several variations fails to download, the ones that did download
-now still show up.
-
-**Fix: clips and reels on Windows failed** when the folder path had certain accented, Greek or
-Cyrillic letters (for example "Á"). The paid video downloaded, then the clip showed as failed.
-
-**Fix: Make clips used the wrong model.** If you changed the Video model after writing motion
-prompts, the clips could fail, or run on a different model than the card and the price showed.
-Clips now use the model you have selected when you press Make, which is also what the price was
-based on.
-
-**Fix: multi-shot Kling clips ran longer than you chose** (a 5s clip with 3 shots went out as
-9s and cost more than the estimate). Shots now fit inside the length you pick.
-
-**Fix: the running spend total under-counted some videos** (for example Kling 4K and Veo Ultra
-were counted at their cheapest tier). It also now counts images you paid for even if a download
-fails.
-
-**Fix: two clips finishing at the same moment** could save to the same file, losing one.
-
-**Fix: deleting a version could overwrite an earlier deleted one** in enhanced/trash. Trash now
-keeps both.
-
-**Fix: renders with square brackets in the name**, like "View [A].png", lost their version
-history when you reopened the folder.
+Nano Banana 3 through Higgsfield isn't included yet. It will be added once it's been checked
+with a real generation, the way every Higgsfield model in RenderPost is.
