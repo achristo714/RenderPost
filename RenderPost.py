@@ -49,7 +49,7 @@ from prompts import (
 )
 
 APP_NAME = "RenderPost"
-APP_VERSION = "1.13.2"
+APP_VERSION = "1.14.0"
 # Optional: where the exe checks for a newer release. Point this at your GitHub repo's
 # latest-release API and the header shows an "Update available" link when a newer tag exists.
 # e.g. "https://api.github.com/repos/YOURNAME/renderpost/releases/latest"   ("" = don't check)
@@ -96,7 +96,18 @@ MODELS = {
     # automatically via fal's own "auto" (1024x768 in, 1195x896 out — same 4:3 ratio).
     "nano-banana-2-1": {"label": "Nano Banana 2.1 · Google", "endpoint": "google/nano-banana-2.1/edit", "kind": "nano", "recommended": True,
                         "price": 0.04, "mult": {"1K": 1, "2K": 1.48, "4K": 3.35},
-                        "hint": "Google's newest Nano Banana (released Oct 2026) · token-priced, roughly $0.04 at 1K up to $0.13 at 4K for a short prompt · output aspect ratio matches the input automatically · newly released: a content-filter refusal here isn't necessarily about your image — retry, or reword the prompt and re-enhance"},
+                        "hint": "Nano Banana 2.1 (released Oct 2026) · token-priced, roughly $0.04 at 1K up to $0.13 at 4K for a short prompt · output aspect ratio matches the input automatically · newly released: a content-filter refusal here isn't necessarily about your image — retry, or reword the prompt and re-enhance"},
+    # Released on fal 2026-12-08 (google/nano-banana-3/edit). Request fields checked against fal's
+    # own OpenAPI schema: it takes the same prompt/image_urls/aspect_ratio "auto"/resolution/
+    # num_images/output_format fields Fal.edit already sends for "nano" models. It also offers 8K,
+    # left out here because the Resolution dropdown is shared by every model (1K/2K/4K). fal bills
+    # it per token at the same published rates as Nano Banana 2.1 (same $/1M input, output and
+    # image tokens, same 1,120 image tokens at 1K in its sample), but publishes no per-resolution
+    # table for it yet, so the estimate below reuses 2.1's ($0.040 / $0.059 / $0.134). Compare it
+    # with the "usage.cost" fal returns on the first real runs and adjust if it differs.
+    "nano-banana-3": {"label": "Nano Banana 3 · Google", "endpoint": "google/nano-banana-3/edit", "kind": "nano", "recommended": True,
+                      "price": 0.04, "mult": {"1K": 1, "2K": 1.48, "4K": 3.35},
+                      "hint": "Google's newest Nano Banana (released Dec 2026) · token-priced, estimated $0.04 at 1K up to $0.13 at 4K for a short prompt · output aspect ratio matches the input automatically · newly released: a refusal or odd result is worth a retry or a reworded prompt"},
     "gpt-image-2.5-flare-higgsfield":    {"label": "GPT Image 2.5 Flare · OpenAI", "kind": "gptres", "provider": "higgsfield", "recommended": True,
                         "higgsfield_model": "gpt_image_2_5", "variant": "flare", "price_table": GPT_IMAGE_HIGGSFIELD_EST,
                         "hint": "same OpenAI model as the fal Flare entry · quality and resolution both selectable · runs on your Higgsfield subscription credits instead of a separate fal balance · about $0.008 to $0.50 per image by quality and resolution · connect Higgsfield first"},
